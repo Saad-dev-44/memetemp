@@ -1,0 +1,113 @@
+.root {
+  position: relative;
+  z-index: 3;
+  padding: clamp(48px, 7vw, 96px) 0;
+  overflow: hidden;
+}
+
+.band {
+  --speed: 38s;
+  position: relative;
+  display: flex;
+  width: 110%;
+  margin-left: -5%;
+  overflow: hidden;
+  user-select: none;
+}
+
+.band[data-variant="solid"] {
+  z-index: 2;
+  background: var(--accent-primary);
+  color: var(--bg-void);
+  transform: rotate(-2.2deg);
+  box-shadow: 0 0 60px -10px var(--accent-primary-glow);
+}
+
+.band[data-variant="outline"] {
+  --speed: 46s;
+  z-index: 1;
+  margin-top: -10px;
+  background: var(--bg-surface);
+  border-block: 1px solid var(--line-strong);
+  color: var(--text-main);
+  transform: rotate(1.6deg);
+}
+
+.track {
+  display: flex;
+  flex: none;
+  width: max-content;
+  animation: slide var(--speed) linear infinite;
+}
+
+.band[data-variant="outline"] .track {
+  animation-direction: reverse;
+}
+
+.band:hover .track {
+  animation-play-state: paused;
+}
+
+.group {
+  display: flex;
+  flex: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 36px);
+  padding: clamp(14px, 1.6vw, 22px) 0 clamp(14px, 1.6vw, 22px) clamp(18px, 2.4vw, 36px);
+  white-space: nowrap;
+}
+
+.text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(22px, 3vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.band[data-variant="outline"] .text {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--text-main) 65%, transparent);
+}
+
+.band[data-variant="outline"] .item:nth-child(3n + 1) .text {
+  color: var(--text-main);
+  -webkit-text-stroke: 0;
+}
+
+.band[data-variant="outline"] .item:hover .text {
+  color: var(--accent-secondary);
+  -webkit-text-stroke: 0;
+}
+
+.band[data-variant="solid"] .item:hover .text {
+  color: var(--text-main);
+  -webkit-text-stroke: 1px var(--bg-void);
+}
+
+.sep {
+  font-family: var(--font-mono);
+  font-size: clamp(14px, 1.5vw, 20px);
+  font-weight: 700;
+  opacity: 0.55;
+}
+
+.band[data-variant="outline"] .sep {
+  color: var(--accent-primary);
+  opacity: 1;
+}
+
+@keyframes slide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}

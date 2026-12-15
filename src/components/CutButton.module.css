@@ -1,0 +1,155 @@
+.wrap {
+  --c: 12px;
+  --h: 48px;
+  --px: 22px;
+  --fs: 12px;
+  --bg: var(--accent-primary);
+  --fg: var(--bg-void);
+  --edge: var(--accent-primary);
+  display: inline-flex;
+  will-change: transform;
+}
+
+.wrap[data-size="sm"] {
+  --c: 9px;
+  --h: 38px;
+  --px: 16px;
+  --fs: 11px;
+}
+
+.wrap[data-size="lg"] {
+  --c: 16px;
+  --h: 58px;
+  --px: 28px;
+  --fs: 13px;
+}
+
+.wrap[data-variant="ghost"] {
+  --bg: transparent;
+  --fg: var(--text-main);
+  --edge: var(--line-strong);
+}
+
+.wrap[data-variant="danger"] {
+  --bg: var(--accent-secondary);
+  --fg: var(--text-main);
+  --edge: var(--accent-secondary);
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: var(--h);
+  padding-inline: var(--px);
+  font-family: var(--font-mono);
+  font-size: var(--fs);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--fg);
+  background: var(--bg);
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c)));
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Hairline frame for ghost buttons, drawn as an inner polygon outline */
+.wrap[data-variant="ghost"] .btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--edge);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--c)) 0,
+    100% var(--c),
+    100% 100%,
+    var(--c) 100%,
+    0 calc(100% - var(--c)),
+    0 0,
+    1px 1px,
+    1px calc(100% - var(--c) - 0.4px),
+    calc(var(--c) + 0.4px) calc(100% - 1px),
+    calc(100% - 1px) calc(100% - 1px),
+    calc(100% - 1px) calc(var(--c) + 0.4px),
+    calc(100% - var(--c) - 0.4px) 1px,
+    1px 1px
+  );
+  transition: background-color 0.3s ease;
+}
+
+.wrap[data-variant="ghost"] .btn {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.wrap[data-variant="ghost"] .btn:hover {
+  color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+}
+
+.wrap[data-variant="ghost"] .btn:hover::before {
+  background: var(--accent-primary);
+}
+
+.wrap[data-variant="primary"] .btn:hover {
+  background: color-mix(in srgb, var(--accent-primary) 88%, #ffffff);
+}
+
+.wrap[data-variant="danger"] .btn:hover {
+  background: color-mix(in srgb, var(--accent-secondary) 85%, #ffffff);
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.55) 48%,
+    rgba(255, 255, 255, 0.1) 52%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.wrap[data-variant="ghost"] .sheen {
+  background: linear-gradient(105deg, transparent 30%, var(--accent-primary-soft) 50%, transparent 70%);
+}
+
+.btn:hover .sheen {
+  transform: translateX(120%);
+  transition: transform 0.75s var(--ease-out);
+}
+
+.label,
+.icon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+.icon {
+  transition: transform 0.4s var(--ease-out);
+}
+
+.btn:hover .icon {
+  transform: translate3d(2px, -2px, 0);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
